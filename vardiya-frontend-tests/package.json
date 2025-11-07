@@ -1,0 +1,30 @@
+{
+  "name": "vardiya-frontend-tests",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "test": "npm run cypress:run",
+    "test:video": "npm run cypress:run && npm run merge:videos",
+    "merge:videos": "tsx scripts/mergeVideos.ts"
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": [
+      "cypress/e2e/steps/**/*.{ts,tsx,js,mjs}"
+    ]
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^21.0.0",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.3",
+    "@types/node": "^20.17.9",
+    "cypress": "^13.15.2",
+    "esbuild": "^0.24.0",
+    "ffmpeg-static": "^5.2.0",
+    "fluent-ffmpeg": "^2.1.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
+

@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  shift_type: MyString
+  start_time: 2025-11-07 10:25:55
+  end_time: 2025-11-07 10:25:55
+  date: 2025-11-07
+  required_employees: 1
+  status: MyString
+  description: MyText
+
+two:
+  shift_type: MyString
+  start_time: 2025-11-07 10:25:55
+  end_time: 2025-11-07 10:25:55
+  date: 2025-11-07
+  required_employees: 1
+  status: MyString
+  description: MyText

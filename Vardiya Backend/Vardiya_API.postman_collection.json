@@ -1,0 +1,381 @@
+{
+  "info": {
+    "_postman_id": "d4f1a8c2-4f8b-4981-bf9d-vardiya",
+    "name": "Vardiya Yönetim Sistemi API",
+    "description": "PostgreSQL ile çalışan vardiya yönetimi API'si için doğrulanmış örnek istekler. Varsayılan base_url http://localhost:3000.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Çalışanlar (Employees)",
+      "item": [
+        {
+          "name": "Tüm Çalışanları Listele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/employees?page=1&per_page=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "employees"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Çalışan Detayı (ID:2)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/employees/2",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "employees", "2"]
+            }
+          }
+        },
+        {
+          "name": "Yeni Çalışan Oluştur",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employee\": {\n    \"name\": \"Yeni Kullanici\",\n    \"email\": \"yeni.kullanici{{timestamp}}@example.com\",\n    \"phone\": \"0555111{{timestamp}}\",\n    \"department\": \"IT\",\n    \"position\": \"Developer\",\n    \"status\": \"active\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/employees",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "employees"]
+            }
+          }
+        },
+        {
+          "name": "Çalışan Güncelle (ID:2)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employee\": {\n    \"department\": \"Satış\",\n    \"position\": \"Kıdemli Uzman\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/employees/2",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "employees", "2"]
+            }
+          }
+        },
+        {
+          "name": "Çalışan Sil (ID:9)",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/v1/employees/9",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "employees", "9"]
+            }
+          }
+        },
+        {
+          "name": "Çalışan Ara",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/employees/search?q=ahmet",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "employees", "search"],
+              "query": [ { "key": "q", "value": "ahmet" } ]
+            }
+          }
+        },
+        {
+          "name": "Departmana Göre Çalışanlar",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/employees/by_department?department=IT",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "employees", "by_department"],
+              "query": [ { "key": "department", "value": "IT" } ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vardiyalar (Shifts)",
+      "item": [
+        {
+          "name": "Tüm Vardiyaları Listele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/shifts?page=1&per_page=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shifts"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Vardiya Detayı (ID:13)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/shifts/13",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shifts", "13"]
+            }
+          }
+        },
+        {
+          "name": "Yeni Vardiya Oluştur",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shift\": {\n    \"shift_type\": \"night\",\n    \"start_time\": \"2025-11-20T22:00:00\",\n    \"end_time\": \"2025-11-21T06:00:00\",\n    \"date\": \"2025-11-21\",\n    \"required_employees\": 5,\n    \"status\": \"scheduled\",\n    \"description\": \"Postman üzerinden oluşturuldu\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/shifts",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shifts"]
+            }
+          }
+        },
+        {
+          "name": "Vardiya Güncelle (ID:13)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shift\": {\n    \"required_employees\": 6,\n    \"status\": \"in_progress\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/shifts/13",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shifts", "13"]
+            }
+          }
+        },
+        {
+          "name": "Yaklaşan Vardiyalar (30 gün)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/shifts/upcoming?days=30",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shifts", "upcoming"],
+              "query": [ { "key": "days", "value": "30" } ]
+            }
+          }
+        },
+        {
+          "name": "Tarih Aralığına Göre Vardiyalar",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/shifts/by_date_range?start_date=2025-11-07&end_date=2025-11-14",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shifts", "by_date_range"],
+              "query": [
+                { "key": "start_date", "value": "2025-11-07" },
+                { "key": "end_date", "value": "2025-11-14" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Vardiya İstatistikleri",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/shifts/statistics?start_date=2025-11-01&end_date=2025-11-30",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shifts", "statistics"],
+              "query": [
+                { "key": "start_date", "value": "2025-11-01" },
+                { "key": "end_date", "value": "2025-11-30" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Vardiya Atamaları (ID:13)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/shifts/13/assignments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shifts", "13", "assignments"]
+            }
+          }
+        },
+        {
+          "name": "Vardiyaya Uygun Çalışanlar (ID:13)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/shifts/13/available_employees",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shifts", "13", "available_employees"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vardiya Atamaları (Shift Assignments)",
+      "item": [
+        {
+          "name": "Tüm Atamaları Listele",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/shift_assignments?page=1&per_page=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shift_assignments"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atama Detayı (ID:3)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/shift_assignments/3",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shift_assignments", "3"]
+            }
+          }
+        },
+        {
+          "name": "Yeni Atama Oluştur",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shift_assignment\": {\n    \"employee_id\": 2,\n    \"shift_id\": 13,\n    \"status\": \"pending\",\n    \"notes\": \"Postman test ataması\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/shift_assignments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shift_assignments"]
+            }
+          }
+        },
+        {
+          "name": "Atama Güncelle (ID:3)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shift_assignment\": {\n    \"status\": \"confirmed\",\n    \"notes\": \"Postman üzerinden onaylandı\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/shift_assignments/3",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shift_assignments", "3"]
+            }
+          }
+        },
+        {
+          "name": "Atamayı Onayla (ID:3)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/shift_assignments/3/confirm",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shift_assignments", "3", "confirm"]
+            }
+          }
+        },
+        {
+          "name": "Atamayı İptal Et (ID:3)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/shift_assignments/3/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shift_assignments", "3", "cancel"]
+            }
+          }
+        },
+        {
+          "name": "Çalışana Göre Atamalar (employee_id=2)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/shift_assignments/by_employee?employee_id=2",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shift_assignments", "by_employee"],
+              "query": [ { "key": "employee_id", "value": "2" } ]
+            }
+          }
+        },
+        {
+          "name": "Vardiyaya Göre Atamalar (shift_id=13)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/shift_assignments/by_shift?shift_id=13",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shift_assignments", "by_shift"],
+              "query": [ { "key": "shift_id", "value": "13" } ]
+            }
+          }
+        },
+        {
+          "name": "Bekleyen Atamalar",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/shift_assignments/pending",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "shift_assignments", "pending"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/up",
+          "host": ["{{base_url}}"],
+          "path": ["up"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000" }
+  ]
+}

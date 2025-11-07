@@ -1,0 +1,295 @@
+{
+  "shiftsList": {
+    "statusCode": 200,
+    "body": {
+      "data": {
+        "shifts": [
+          {
+            "id": 1,
+            "shift_type": "morning",
+            "start_time": "2025-11-07T08:00:00.000Z",
+            "end_time": "2025-11-07T16:00:00.000Z",
+            "date": "2025-11-07",
+            "required_employees": 3,
+            "assigned_employees_count": 2,
+            "available_slots": 1,
+            "fully_staffed": false,
+            "status": "scheduled",
+            "description": "Sabah vardiyası",
+            "created_at": "2025-11-01T09:00:00.000Z",
+            "updated_at": "2025-11-01T11:00:00.000Z"
+          },
+          {
+            "id": 2,
+            "shift_type": "night",
+            "start_time": "2025-11-07T22:00:00.000Z",
+            "end_time": "2025-11-08T06:00:00.000Z",
+            "date": "2025-11-07",
+            "required_employees": 2,
+            "assigned_employees_count": 2,
+            "available_slots": 0,
+            "fully_staffed": true,
+            "status": "in_progress",
+            "description": "Gece vardiyası",
+            "created_at": "2025-11-01T10:00:00.000Z",
+            "updated_at": "2025-11-01T11:30:00.000Z"
+          }
+        ],
+        "pagination": {
+          "current_page": 1,
+          "total_pages": 1,
+          "total_count": 2,
+          "per_page": 20
+        }
+      }
+    }
+  },
+  "upcomingShifts": {
+    "statusCode": 200,
+    "body": {
+      "data": {
+        "shifts": [
+          {
+            "id": 3,
+            "shift_type": "afternoon",
+            "start_time": "2025-11-10T12:00:00.000Z",
+            "end_time": "2025-11-10T20:00:00.000Z",
+            "date": "2025-11-10",
+            "required_employees": 4,
+            "assigned_employees_count": 1,
+            "available_slots": 3,
+            "fully_staffed": false,
+            "status": "scheduled",
+            "description": "Öğle vardiyası"
+          }
+        ],
+        "count": 1
+      }
+    }
+  },
+  "shiftStatistics": {
+    "statusCode": 200,
+    "body": {
+      "data": {
+        "total_shifts": 12,
+        "by_status": {
+          "scheduled": 5,
+          "in_progress": 3,
+          "completed": 3,
+          "cancelled": 1
+        },
+        "by_type": {
+          "morning": 4,
+          "afternoon": 4,
+          "night": 4
+        },
+        "fully_staffed": 6,
+        "understaffed": 6,
+        "total_required_employees": 30,
+        "total_assigned_employees": 22,
+        "average_staffing_rate": 73.33
+      }
+    }
+  },
+  "pendingAssignments": {
+    "statusCode": 200,
+    "body": {
+      "data": {
+        "assignments": [
+          {
+            "id": 11,
+            "employee": {
+              "id": 21,
+              "name": "Ayşe Demir",
+              "email": "ayse@example.com",
+              "department": "Satış",
+              "position": "Temsilci"
+            },
+            "shift": {
+              "id": 1,
+              "shift_type": "morning",
+              "date": "2025-11-07",
+              "start_time": "2025-11-07T08:00:00.000Z",
+              "end_time": "2025-11-07T16:00:00.000Z",
+              "status": "scheduled"
+            },
+            "status": "pending",
+            "notes": "İlk vardiya",
+            "assigned_at": "2025-11-05T07:30:00.000Z",
+            "created_at": "2025-11-05T07:30:00.000Z",
+            "updated_at": "2025-11-05T07:30:00.000Z"
+          }
+        ],
+        "count": 1
+      }
+    }
+  },
+  "employeesList": {
+    "statusCode": 200,
+    "body": {
+      "data": {
+        "employees": [
+          {
+            "id": 21,
+            "name": "Ayşe Demir",
+            "email": "ayse@example.com",
+            "phone": "+905001112233",
+            "department": "Satış",
+            "position": "Temsilci",
+            "status": "active",
+            "shifts_count": 5,
+            "created_at": "2025-10-28T09:00:00.000Z",
+            "updated_at": "2025-11-01T09:00:00.000Z"
+          }
+        ],
+        "pagination": {
+          "current_page": 1,
+          "total_pages": 1,
+          "total_count": 1,
+          "per_page": 20
+        }
+      }
+    }
+  },
+  "assignmentsList": {
+    "statusCode": 200,
+    "body": {
+      "data": {
+        "assignments": [
+          {
+            "id": 11,
+            "employee": {
+              "id": 21,
+              "name": "Ayşe Demir",
+              "email": "ayse@example.com",
+              "department": "Satış",
+              "position": "Temsilci"
+            },
+            "shift": {
+              "id": 1,
+              "shift_type": "morning",
+              "date": "2025-11-07",
+              "start_time": "2025-11-07T08:00:00.000Z",
+              "end_time": "2025-11-07T16:00:00.000Z",
+              "status": "scheduled"
+            },
+            "status": "pending",
+            "notes": "İlk vardiya",
+            "assigned_at": "2025-11-05T07:30:00.000Z",
+            "created_at": "2025-11-05T07:30:00.000Z",
+            "updated_at": "2025-11-05T07:30:00.000Z"
+          }
+        ],
+        "pagination": {
+          "current_page": 1,
+          "total_pages": 1,
+          "total_count": 1,
+          "per_page": 20
+        }
+      }
+    }
+  },
+  "shiftDetail": {
+    "statusCode": 200,
+    "body": {
+      "data": {
+        "id": 1,
+        "shift_type": "morning",
+        "start_time": "2025-11-07T08:00:00.000Z",
+        "end_time": "2025-11-07T16:00:00.000Z",
+        "date": "2025-11-07",
+        "required_employees": 3,
+        "assigned_employees_count": 2,
+        "available_slots": 1,
+        "fully_staffed": false,
+        "status": "scheduled",
+        "description": "Sabah vardiyası",
+        "created_at": "2025-11-01T09:00:00.000Z",
+        "updated_at": "2025-11-01T11:00:00.000Z",
+        "assignments": [
+          {
+            "id": 11,
+            "employee": {
+              "id": 21,
+              "name": "Ayşe Demir",
+              "email": "ayse@example.com",
+              "department": "Satış",
+              "position": "Temsilci"
+            },
+            "status": "confirmed",
+            "notes": ""
+          }
+        ]
+      }
+    }
+  },
+  "shiftAssignments": {
+    "statusCode": 200,
+    "body": {
+      "data": {
+        "shift": {
+          "id": 1,
+          "shift_type": "morning",
+          "start_time": "2025-11-07T08:00:00.000Z",
+          "end_time": "2025-11-07T16:00:00.000Z",
+          "date": "2025-11-07",
+          "required_employees": 3,
+          "assigned_employees_count": 2,
+          "available_slots": 1,
+          "fully_staffed": false,
+          "status": "scheduled",
+          "description": "Sabah vardiyası"
+        },
+        "assignments": [
+          {
+            "id": 11,
+            "employee": {
+              "id": 21,
+              "name": "Ayşe Demir",
+              "email": "ayse@example.com",
+              "department": "Satış",
+              "position": "Temsilci"
+            },
+            "status": "pending",
+            "notes": "İlk vardiya",
+            "assigned_at": "2025-11-05T07:30:00.000Z",
+            "created_at": "2025-11-05T07:30:00.000Z"
+          }
+        ],
+        "count": 1
+      }
+    }
+  },
+  "availableEmployees": {
+    "statusCode": 200,
+    "body": {
+      "data": {
+        "shift": {
+          "id": 1,
+          "shift_type": "morning",
+          "start_time": "2025-11-07T08:00:00.000Z",
+          "end_time": "2025-11-07T16:00:00.000Z",
+          "date": "2025-11-07",
+          "required_employees": 3,
+          "assigned_employees_count": 2,
+          "available_slots": 1,
+          "fully_staffed": false,
+          "status": "scheduled",
+          "description": "Sabah vardiyası"
+        },
+        "available_employees": [
+          {
+            "id": 22,
+            "name": "Berk Yılmaz",
+            "email": "berk@example.com",
+            "department": "Satış",
+            "position": "Temsilci"
+          }
+        ],
+        "count": 1,
+        "available_slots": 1
+      }
+    }
+  }
+}
+
